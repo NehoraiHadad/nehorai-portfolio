@@ -195,7 +195,7 @@ export const heDictionary: AppDictionary = {
         challenge:
           'סוכן ידע שעונה בקול המשתמש חייב להישאר מעוגן במקורות — בלי עובדות מומצאות, בלי נושאים אסורים, בלי שליחות כפולות.',
         solution:
-          'retrieval grounding עם שופט grounding עצמאי וסבב refine יחיד שומר את התשובות בתוך המקורות; שער נושאים אסורים דטרמיניסטי ולולאת כלים מבוקרת תוחמים את ההתנהגות; אינדוקס מבוסס content-hash ומודע-מודל שומר atomic claims; debounced batching ושליחה idempotent הופכים שליחות WhatsApp ל-exactly-once. עסקים מחברים את מספר ה-WhatsApp שלהם דרך Embedded Signup של Meta עם Coexistence, ובדיקת תקינות הערוץ מציגה שגיאות של Meta במקום "מחובר" שגוי.',
+          'retrieval grounding עם שופט grounding עצמאי וסבב refine יחיד שומר את התשובות בתוך המקורות; שער נושאים אסורים דטרמיניסטי ולולאת כלים מבוקרת תוחמים את ההתנהגות; אינדוקס מבוסס content-hash ומודע-מודל שומר atomic claims; debounced batching ושליחה idempotent הופכים שליחות WhatsApp ל-exactly-once.',
         architecture: [
           'סוכן WhatsApp + web',
           'Retrieval grounding (RAG)',
@@ -203,7 +203,6 @@ export const heDictionary: AppDictionary = {
           'שער נושאים אסורים דטרמיניסטי',
           'אינדוקס content-hash · atomic claims',
           'שליחה idempotent',
-          'חיבור WhatsApp Business (Embedded Signup + Coexistence)',
         ],
         liveUrl: 'https://maane.app',
       },

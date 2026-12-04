@@ -196,7 +196,7 @@ export const enDictionary: AppDictionary = {
         challenge:
           'A knowledge agent that answers in the user\'s voice must stay grounded — no invented facts, no off-limits topics, no duplicate sends.',
         solution:
-          'Retrieval grounding with an independent grounding judge and a single refine round keeps answers inside the sources; a deterministic forbidden-topic gate and a controlled tool loop bound behavior; content-hash, model-aware indexing stores atomic claims; debounced turn batching and idempotent delivery make WhatsApp sends exactly-once. Businesses connect their own WhatsApp number through Meta\'s Embedded Signup with Coexistence, and channel health surfaces Meta errors instead of a false "connected".',
+          'Retrieval grounding with an independent grounding judge and a single refine round keeps answers inside the sources; a deterministic forbidden-topic gate and a controlled tool loop bound behavior; content-hash, model-aware indexing stores atomic claims; debounced turn batching and idempotent delivery make WhatsApp sends exactly-once.',
         architecture: [
           'WhatsApp + web agent',
           'Retrieval grounding (RAG)',
@@ -204,7 +204,6 @@ export const enDictionary: AppDictionary = {
           'Deterministic forbidden-topic gate',
           'Content-hash indexing · atomic claims',
           'Idempotent delivery',
-          'WhatsApp Business onboarding (Embedded Signup + Coexistence)',
         ],
         liveUrl: 'https://maane.app',
       },
