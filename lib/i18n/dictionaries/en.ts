@@ -18,7 +18,7 @@ export const enDictionary: AppDictionary = {
   meta: {
     title: 'Nehorai Hadad — AI Engineer',
     description:
-      'AI engineer with infrastructure depth — shipping agents, AWS pipelines, MCP orchestration, and full-stack web systems.',
+      'AI engineer with infrastructure depth — shipping production AI products, agents, MCP tooling, edge apps and full-stack web systems.',
   },
   navigation: {
     eyebrow: 'Nehorai Hadad // AI Engineer, Full-Stack Builder',
@@ -44,7 +44,7 @@ export const enDictionary: AppDictionary = {
   showcase: {
     sectionMarker: '02 — PROJECTS',
     title: 'Selected Projects',
-    description: 'Shipped systems — AI pipelines on AWS, agent orchestration over MCP, an edge-native SaaS, a published npm library, and client sites in production.',
+    description: 'Shipped systems — AI products in production, a personal agent runtime on npm, edge-native apps on Cloudflare, AI pipelines on AWS, and client sites.',
     compactTitle: 'Also shipped',
     compactDescription: 'Client sites and live side projects.',
     hint: 'Click a node to open the project details',
@@ -65,6 +65,7 @@ export const enDictionary: AppDictionary = {
     actions: {
       liveSite: 'Open live site',
       github: 'View on GitHub',
+      npm: 'View on npm',
     },
   },
   dossier: {
@@ -75,9 +76,9 @@ export const enDictionary: AppDictionary = {
     titleHighlight: 'opportunity.',
     description: "Full-stack + AI roles. Building AI products, automation, or modern web infrastructure? Let's talk.",
     stackLines: [
-      { tag: 'AI', stack: 'LangGraph · AgentCore · MCP · RAG' },
-      { tag: 'WEB', stack: 'Next.js · React · TypeScript · Python' },
-      { tag: 'INFRA', stack: 'Oracle Cloud · Docker · PM2 · On-prem' },
+      { tag: 'AI', stack: 'Claude · Gemini · MCP · RAG · Evals' },
+      { tag: 'WEB', stack: 'Next.js · React · TypeScript · Node' },
+      { tag: 'INFRA', stack: 'AWS · Cloudflare · Vercel · On-prem' },
     ],
     resumeCta: 'Download Resume',
     resumeOptions: [
@@ -195,7 +196,7 @@ export const enDictionary: AppDictionary = {
         challenge:
           'A knowledge agent that answers in the user\'s voice must stay grounded — no invented facts, no off-limits topics, no duplicate sends.',
         solution:
-          'Retrieval grounding with an independent grounding judge and a single refine round keeps answers inside the sources; a deterministic forbidden-topic gate and a controlled tool loop bound behavior; content-hash, model-aware indexing stores atomic claims; debounced turn batching and idempotent delivery make WhatsApp sends exactly-once.',
+          'Retrieval grounding with an independent grounding judge and a single refine round keeps answers inside the sources; a deterministic forbidden-topic gate and a controlled tool loop bound behavior; content-hash, model-aware indexing stores atomic claims; debounced turn batching and idempotent delivery make WhatsApp sends exactly-once. Businesses connect their own WhatsApp number through Meta\'s Embedded Signup with Coexistence, and channel health surfaces Meta errors instead of a false "connected".',
         architecture: [
           'WhatsApp + web agent',
           'Retrieval grounding (RAG)',
@@ -203,8 +204,89 @@ export const enDictionary: AppDictionary = {
           'Deterministic forbidden-topic gate',
           'Content-hash indexing · atomic claims',
           'Idempotent delivery',
+          'WhatsApp Business onboarding (Embedded Signup + Coexistence)',
         ],
         liveUrl: 'https://maane.app',
+      },
+    },
+    {
+      id: "kuntres",
+      title: "Kuntres",
+      tier: "featured",
+      description:
+        "AI platform in production that turns recorded Hebrew lectures into edited, print-ready booklets in each client's own voice — transcription, a multi-stage writer, quoted-source verification, and Word/PDF export.",
+      impact:
+        "Booklets delivered to clients since October 2026. Per-client persona calibration learns from past booklets and the client's own corrections; saved-response replay re-runs the full pipeline at zero model cost for regression testing.",
+      tags: ["Production", "Multi-stage LLM", "Hebrew", "Next.js", "Supabase"],
+      icon: "scroll",
+      details: {
+        challenge:
+          "Turning an hour of spoken Hebrew into a publishable booklet takes structure, faithful sourcing, vowelized verses, footnotes and print layout — and it has to sound like the lecturer, not like a model.",
+        solution:
+          "A versioned multi-stage engine — outline, chapter writing, check-and-fix, quoted-source finding and verification — steered by a per-client persona calibrated from previous booklets and the client's corrections. Review happens in a rich-text editor; DOCX is built from an approved document tree and PDF is rendered with designed covers. An agent CLI drives the same /v1 API as the UI, and outputs are scored against gold reference booklets.",
+        architecture: [
+          "Next.js on Vercel",
+          "Supabase Postgres",
+          "Speech-to-text (Soniox)",
+          "Anthropic Claude models",
+          "TypeScript monorepo: engine · persona · export",
+          "Tiptap editor",
+          "DOCX + PDF export",
+          "10k+ tests · zero-cost replay",
+        ],
+      },
+    },
+    {
+      id: "neo",
+      title: "Neo",
+      tier: "featured",
+      description:
+        "A self-hosted personal AI agent — a background daemon with memory, skills, a live web dashboard and Telegram/WhatsApp channels — that also hands coding work to Claude Code, Codex and other coding CLIs.",
+      impact:
+        "Published on npm as @nehoraihadad/neo-agent. A 22k+ test release gate; the package dropped from 199 MB to 12 MB after fixing a build that emitted every source file as its own entry point.",
+      tags: ["Agent runtime", "TypeScript", "MCP", "Telegram", "npm"],
+      icon: "brain",
+      details: {
+        challenge:
+          "An agent that runs all day has to survive restarts, contention and runaway turns, reach its owner from any device, and keep context — without turning into a fragile pile of services.",
+        solution:
+          "One daemon (Windows scheduled task or systemd) with plain-file state instead of a database service; a web dashboard and a Telegram channel with an owner-only stop; memory wired in through Claude Code–style hooks to a shared memory store; a task board exposed over MCP; and a code harness that delegates to coding CLIs. Signed local releases with promotion and rollback, soak-tested with concurrent writers (1,813 writes, zero lock conflicts).",
+        architecture: [
+          "Node 22 · TypeScript · pnpm",
+          "Background daemon + web dashboard",
+          "Telegram / WhatsApp channels",
+          "Hook-based memory",
+          "Task board over MCP",
+          "Code harness: Claude Code · Codex · OpenCode",
+          "Signed releases + rollback",
+        ],
+        packageUrl: "https://www.npmjs.com/package/@nehoraihadad/neo-agent",
+      },
+    },
+    {
+      id: "shamayim",
+      title: "Shamayim",
+      tier: "featured",
+      description:
+        "A Hebrew weather app whose home screen is a live canvas painting of the real sky and land where you are — clouds, rain, mist, sun and moon drawn from live forecast data.",
+      impact:
+        "One Cloudflare Worker serves both the app and the API behind a shared edge cache, so upstream traffic grows with places, not users. ~1,300 tests, pixel-reference stills and perf budgets run in CI.",
+      tags: ["Canvas 2D", "Cloudflare Workers", "React + Vite", "PWA", "RTL"],
+      icon: "cloud",
+      details: {
+        challenge:
+          "Weather apps tend to be either beautiful or readable. The goal: a scene that is honest to the data at every hour, plus a forecast that stays accurate locally.",
+        solution:
+          "A deterministic canvas renderer driven by a world model — terrain from elevation data, land cover and weather state — with a time scrubber and two art styles of the same world, chosen by an in-app vote. A Worker proxies Open-Meteo through KV and the edge cache, and an hourly cron corrects local forecast bias against Israel Meteorological Service station readings.",
+        architecture: [
+          "React · TypeScript · Vite",
+          "Canvas 2D renderer (OKLab color)",
+          "Cloudflare Worker + static assets",
+          "Workers KV + cron",
+          "Open-Meteo + IMS stations",
+          "Pixel-reference CI + perf budgets",
+        ],
+        liveUrl: "https://shamayim.nehoraihadad.com",
       },
     },
     {
@@ -239,7 +321,7 @@ export const enDictionary: AppDictionary = {
     {
       id: 'agendo',
       title: 'Agendo',
-      tier: 'featured',
+      tier: 'compact',
       description:
         'Self-hosted dashboard for orchestrating AI coding agents — Claude, Codex, Gemini — from a single Kanban-style interface with MCP integration.',
       impact: 'Removes the need to juggle multiple CLIs; agents share a task board and coordinate via MCP.',
@@ -259,9 +341,9 @@ export const enDictionary: AppDictionary = {
       title: 'Story Creator',
       tier: 'featured',
       description:
-        "AI storybook product that turns a child's photo into a personalized illustrated book with character-consistent images, bilingual UX, and a resumable multi-step wizard.",
+        "AI storybook product that turns a child's photo into a personalized illustrated book with character-consistent images, bilingual UX, a resumable multi-step wizard — and printed copies ordered straight from the app.",
       impact:
-        'Shows end-to-end AI product engineering: auth, credits, persistence, testing, and a production-grade image generation workflow in one app.',
+        'End-to-end AI product engineering: auth, credits tied to the payment they came from, persistence, testing, a production-grade image pipeline, and a print-on-demand cart that generates print files after payment.',
       tags: ['Next.js 16', 'Gemini', 'Firebase', 'NextAuth.js 5', 'Playwright'],
       icon: 'book',
       details: {
@@ -284,9 +366,34 @@ export const enDictionary: AppDictionary = {
       },
     },
     {
+      id: "yahad",
+      title: "Yahad",
+      tier: "featured",
+      description:
+        "A family messaging app that gives non-technical relatives a simple, tablet-friendly chat over WhatsApp — self-hosted on a home PC and kept up to date on its own.",
+      impact:
+        "One permission prompt to install, then signed automatic updates with rollback. Install time cut from ~9 minutes to ~3, and the server package from ~5,700 files to 216.",
+      tags: ["Fastify", "React", "WhatsApp", ".NET installer", "Auto-update"],
+      icon: "chat",
+      details: {
+        challenge:
+          "Software for family has to install once and never need a technician — on an ordinary Windows PC, with nobody logged in, over a home network.",
+        solution:
+          "A Fastify + React app connected to WhatsApp, running as Windows services with local HTTPS. A .NET installer and updater ship signed release manifests with separate infrastructure and app tracks, repair/upgrade instead of reinstall, and automatic rollback. Media processing moved into the browser, removing FFmpeg entirely; CI runs the full install–uninstall–reinstall cycle on a real Windows machine.",
+        architecture: [
+          "Node 24 · TypeScript · Fastify",
+          "React + Vite",
+          "WhatsApp (Baileys)",
+          "C# / .NET 10 installer + updater",
+          "Caddy local HTTPS",
+          "Signed releases · Windows CI",
+        ],
+      },
+    },
+    {
       id: 'freckle',
       title: 'Freckle',
-      tier: 'featured',
+      tier: 'compact',
       description:
         'A centralized admin dashboard that builds its entire UI at runtime from each product\'s OpenAPI spec — no hardcoded screens per product. Add a compliant API and Freckle renders the tables, forms, and detail views automatically.',
       impact: 'Onboard a new product by pointing Freckle at its OpenAPI spec — zero bespoke admin UI to write.',
@@ -340,7 +447,7 @@ export const enDictionary: AppDictionary = {
     {
       id: 'maklikim',
       title: 'Maklikim',
-      tier: 'featured',
+      tier: 'compact',
       description:
         'A multi-tenant smart-link, QR, and campaign manager running entirely on the Cloudflare edge — Workers for routing and server-rendered UI, D1 for data, KV for rate limiting, R2 for tenant logos.',
       impact: 'Full multi-tenant SaaS on the edge — cheap to run, fast everywhere, no origin server.',
@@ -477,12 +584,12 @@ export const enDictionary: AppDictionary = {
     },
   ],
   skills: [
-    { category: 'AI & Agents', items: ['LangGraph', 'AWS AgentCore', 'Strands Agents SDK', 'MCP', 'RAG + pgvector'] },
-    { category: 'Full-Stack Web', items: ['Next.js 15/16', 'React 19', 'TypeScript', 'Tailwind + shadcn/ui'] },
-    { category: 'Backend & Data', items: ['Node.js', 'Python', 'PostgreSQL', 'Supabase + Drizzle'] },
+    { category: 'AI & Agents', items: ['Claude + Gemini APIs', 'Multi-stage LLM pipelines', 'MCP servers + tools', 'RAG + eval suites', 'LangGraph · AgentCore'] },
+    { category: 'Full-Stack Web', items: ['Next.js 16 · React 19', 'TypeScript', 'Vite · Canvas 2D', 'Tailwind + shadcn/ui'] },
+    { category: 'Backend & Data', items: ['Node.js · Fastify', 'Python', 'PostgreSQL (Supabase, Neon)', 'Drizzle ORM'] },
     {
       category: 'Cloud & Infra',
-      items: ['AWS (Lambda, SQS, SES, DynamoDB)', 'Docker + PM2', '7+ yrs on-prem datacenter', 'Server hardware & physical infra'],
+      items: ['AWS (Lambda, SQS, SES, DynamoDB)', 'Cloudflare Workers + KV', 'Vercel · Docker', '7+ yrs on-prem datacenter'],
     },
   ],
   admin: {
@@ -517,6 +624,20 @@ export const enDictionary: AppDictionary = {
       quickNewQuote: 'New quote',
       recentQuotes: 'Recent quotes',
       emptyHint: 'No quotes yet. Create your first quote to get started.',
+      quickNewClient: 'New client',
+      statPipeline: 'Awaiting response',
+      statPipelineHint: 'Total of sent quotes',
+      statWon: 'Won',
+      statWonHint: 'Total of approved quotes',
+      statWinRate: 'Win rate',
+      statWinRateHint: 'Approved out of decided',
+      statWinRateEmpty: 'No decisions yet',
+      needsAttention: 'Needs attention',
+      attentionEmpty: 'All caught up — nothing is waiting on you.',
+      reasonFollowUp: 'Sent {days} days ago — no response yet. Worth a follow-up.',
+      reasonExpired: 'Validity ended {days} days ago — renew or mark expired.',
+      reasonStaleDraft: 'Draft untouched for {days} days.',
+      viewAll: 'All quotes',
     },
     clients: {
       title: 'Clients',
@@ -560,6 +681,13 @@ export const enDictionary: AppDictionary = {
       colTotal: 'Total',
       colUpdated: 'Updated',
       untitled: 'Untitled quote',
+      searchPlaceholder: 'Search by client, number or project…',
+      filterAll: 'All',
+      noMatches: 'No quotes match this search.',
+      colActions: 'Actions',
+      duplicate: 'Duplicate',
+      delete: 'Delete',
+      deleteConfirm: 'Delete this quote permanently? Its public approval link will stop working.',
     },
     settings: {
       title: 'Settings',
@@ -577,10 +705,7 @@ export const enDictionary: AppDictionary = {
       saved: 'Saved',
       comingSoon: 'Coming soon',
       comingSoonItems: [
-        'Database persistence',
-        'PDF generation (server)',
         'Email sending',
-        'Public signed approval link',
         'SUMIT integration',
         'Client portal',
         'Audit log',

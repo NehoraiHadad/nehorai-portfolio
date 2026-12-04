@@ -14,6 +14,7 @@ export interface CaseStudy {
     architecture: string[];
     githubUrl?: string;
     liveUrl?: string;
+    packageUrl?: string;
   };
 }
 

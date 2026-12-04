@@ -1,4 +1,4 @@
-import { BookOpen, Bot, Coins, Dices, Globe, LayoutDashboard, Link2, Map, Palette, Podcast, Send, SlidersHorizontal, UtensilsCrossed } from 'lucide-react';
+import { BookOpen, Bot, BrainCircuit, CloudSun, Coins, MessagesSquare, ScrollText, Dices, Globe, LayoutDashboard, Link2, Map, Palette, Podcast, Send, SlidersHorizontal, UtensilsCrossed } from 'lucide-react';
 import type { ElementType } from 'react';
 import type { CaseStudyIconKey } from './i18n/dictionaries/types';
 
@@ -16,4 +16,8 @@ export const caseStudyIcons: Record<CaseStudyIconKey, ElementType> = {
   bot: Bot,
   utensils: UtensilsCrossed,
   send: Send,
+  scroll: ScrollText,
+  brain: BrainCircuit,
+  cloud: CloudSun,
+  chat: MessagesSquare,
 };

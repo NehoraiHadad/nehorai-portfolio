@@ -195,7 +195,7 @@ export const Dossier = () => {
       {/* Ambient glow */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
-      <div className="reveal max-w-5xl mx-auto">
+      <div className="reveal max-w-6xl mx-auto">
 
           {/* Section label */}
           <div className="flex items-center gap-4 mb-16">
@@ -252,19 +252,39 @@ export const Dossier = () => {
                 </span>
                 {dossier.resumeCta}
               </m.div>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {dossier.resumeOptions.map((option) => (
-                  <a
-                    key={`${option.language}-${option.format}`}
-                    href={option.file}
-                    download={option.downloadName}
-                    className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest px-3 py-1.5 rounded border border-line text-fg-2 hover:text-accent hover:border-accent/50 transition-colors"
-                    dir="ltr"
-                  >
-                    <FileText className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    {option.label}
-                  </a>
-                ))}
+              {/* One row per language (PDF · DOCX side by side) — four loose
+                  chips used to wrap 3+1 and read as an unordered pile. */}
+              <div className="mt-3 flex flex-col gap-2">
+                {(['en', 'he'] as const).map((lang) => {
+                  const options = dossier.resumeOptions.filter((o) => o.language === lang);
+                  if (options.length === 0) return null;
+                  const langLabel = options[0].label.split(' · ')[0];
+                  return (
+                    <div key={lang} className="flex items-center gap-2">
+                      <span
+                        className="w-16 shrink-0 text-xs text-fg-2"
+                        lang={lang}
+                        dir={lang === 'he' ? 'rtl' : 'ltr'}
+                        style={{ textAlign: 'start' }}
+                      >
+                        {langLabel}
+                      </span>
+                      {options.map((option) => (
+                        <a
+                          key={option.format}
+                          href={option.file}
+                          download={option.downloadName}
+                          aria-label={option.label}
+                          className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest px-3 py-1.5 rounded border border-line text-fg-2 hover:text-accent hover:border-accent/50 transition-colors"
+                          dir="ltr"
+                        >
+                          <FileText className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          {option.format}
+                        </a>
+                      ))}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

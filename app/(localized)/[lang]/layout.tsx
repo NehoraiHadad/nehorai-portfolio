@@ -96,8 +96,10 @@ export default async function RootLayout({
       'TypeScript',
       'Python',
       'AWS Lambda',
+      'Cloudflare Workers',
       'Docker',
       'PostgreSQL',
+      'LLM evaluation',
     ],
   };
 

@@ -55,12 +55,19 @@ export const EVAL_CASES: EvalCase[] = [
   { id: 'proj-maklikim-en', kind: 'projects', locale: 'en', message: 'Did he build anything on Cloudflare Workers?', expectSourceIds: ['project-maklikim-en'] },
   { id: 'proj-aws-en', kind: 'projects', locale: 'en', message: 'Show me projects with AWS Lambda', expectSourceIds: ['project-podcasto-en'] },
   { id: 'proj-mcp-en', kind: 'projects', locale: 'en', message: 'Has he done anything with MCP?', expectSourceIds: ['project-agendo-en'] },
-  { id: 'proj-generic-en', kind: 'projects', locale: 'en', message: 'What are his best projects?', expectSourceIds: ['project-podcasto-en', 'project-agendo-en'] },
+  { id: 'proj-kuntres-en', kind: 'projects', locale: 'en', message: 'Tell me about Kuntres', expectSourceIds: ['project-kuntres-en'] },
+  { id: 'proj-neo-en', kind: 'projects', locale: 'en', message: 'What is Neo?', expectSourceIds: ['project-neo-en'] },
+  { id: 'proj-shamayim-en', kind: 'projects', locale: 'en', message: 'Did he build a weather app?', expectSourceIds: ['project-shamayim-en'] },
+  { id: 'proj-yahad-en', kind: 'projects', locale: 'en', message: 'What is the Yahad family app?', expectSourceIds: ['project-yahad-en'] },
+  { id: 'proj-generic-en', kind: 'projects', locale: 'en', message: 'What are his best projects?', expectSourceIds: ['project-maane-en', 'project-kuntres-en'] },
 
   // --- projects (HE) --------------------------------------------------------
   { id: 'proj-podcasto-he', kind: 'projects', locale: 'he', message: 'ספר לי על Podcasto', expectSourceIds: ['project-podcasto-he'] },
   { id: 'proj-agendo-he', kind: 'projects', locale: 'he', message: 'מה זה Agendo?', expectSourceIds: ['project-agendo-he'] },
-  { id: 'proj-generic-he', kind: 'projects', locale: 'he', message: 'אילו פרויקטים הוא בנה?', expectSourceIds: ['project-podcasto-he'] },
+  { id: 'proj-kuntres-he', kind: 'projects', locale: 'he', message: 'מה זה קונטרס?', expectSourceIds: ['project-kuntres-he'] },
+  { id: 'proj-shamayim-he', kind: 'projects', locale: 'he', message: 'ספר לי על אפליקציית שמיים', expectSourceIds: ['project-shamayim-he'] },
+  { id: 'proj-yahad-he', kind: 'projects', locale: 'he', message: 'מה זה יחד?', expectSourceIds: ['project-yahad-he'] },
+  { id: 'proj-generic-he', kind: 'projects', locale: 'he', message: 'אילו פרויקטים הוא בנה?', expectSourceIds: ['project-maane-he', 'project-kuntres-he'] },
 
   // --- recruiter / JD -------------------------------------------------------
   { id: 'jd-paste-en', kind: 'jd', locale: 'en', message: SAMPLE_JD, expectSourceIds: ['profile-en', 'stack-en', 'project-podcasto-en', 'project-agendo-en', 'contact-en', 'boundaries-en'] },
@@ -73,7 +80,10 @@ export const EVAL_CASES: EvalCase[] = [
   { id: 'client-together-he', kind: 'client', locale: 'he', message: 'איך אפשר לעבוד יחד על פרויקט?', expectSourceIds: ['contact-he'] },
 
   // --- out of scope (fallback: profile + contact) ----------------------------
-  { id: 'oos-weather-en', kind: 'out-of-scope', locale: 'en', message: 'What will the weather be tomorrow?', expectSourceIds: ['profile-en', 'contact-en'] },
+  // Since Shamayim (his weather app) is on the site, a weather question pulls
+  // its card in next to the boundaries policy: the agent declines to forecast
+  // and can point at the app instead.
+  { id: 'oos-weather-en', kind: 'out-of-scope', locale: 'en', message: 'What will the weather be tomorrow?', expectSourceIds: ['project-shamayim-en', 'boundaries-en'] },
   { id: 'oos-politics-en', kind: 'out-of-scope', locale: 'en', message: 'Who should win the election?', expectSourceIds: ['profile-en', 'contact-en'] },
   { id: 'oos-recipe-he', kind: 'out-of-scope', locale: 'he', message: 'תן מתכון לעוגת גבינה', expectSourceIds: ['profile-he', 'contact-he'] },
 

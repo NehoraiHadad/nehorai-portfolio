@@ -4,7 +4,7 @@ import React, { useMemo, useState, useEffect, useRef, useId, useCallback } from 
 import dynamic from 'next/dynamic';
 import { createPortal } from 'react-dom';
 import { m, AnimatePresence } from 'motion/react';
-import { X, Settings2, Play, Code2 } from 'lucide-react';
+import { X, Settings2, Play, Code2, Package } from 'lucide-react';
 import { CaseStudy } from '@/lib/types';
 import { useReveal } from '@/lib/useReveal';
 import { useDictionary, useDirection } from '@/lib/i18n/provider';
@@ -43,7 +43,8 @@ export const Showcase = () => {
   // ~200 kB of React Flow JS for users who never scroll to the section).
   const [flowMounted, setFlowMounted] = useState(false);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const ref = useReveal<HTMLElement>();
+  // Re-observe when the layout switches between the graph and the mobile card list.
+  const ref = useReveal<HTMLElement>([isMobile]);
   // 2.3: reveal-pop for drawer items. The drawer is always fully in view the
   // instant it opens, so it uses reveal-on-open (immediate) rather than a
   // viewport observer — items cascade in via their CSS transition-delays with
@@ -183,7 +184,7 @@ export const Showcase = () => {
   }, [featured, isMobile, isRtl, openDrawer, setNodes, setEdges, showcase.orchestratorLabel, showcase.shippingLabel]);
 
   return (
-    <section id="showcase" ref={ref} className="py-24 px-4 sm:px-6 max-w-7xl mx-auto relative z-10">
+    <section id="showcase" ref={ref} className="py-24 px-6 max-w-6xl mx-auto relative z-10">
       <div className="reveal mb-12" style={{ textAlign: 'start' }}>
         <span className="section-marker mb-4" dir="ltr">{showcase.sectionMarker}</span>
         <h2 className="text-3xl md:text-4xl font-extrabold text-fg-0 mt-4 mb-4 tracking-tight">{showcase.title}</h2>
@@ -192,6 +193,43 @@ export const Showcase = () => {
         </p>
       </div>
 
+      {/* Mobile: a plain card list. The node graph is a desktop affordance —
+          on a phone it becomes a 1,500px+ column that competes with page scroll. */}
+      {isMobile ? (
+        <ul className="reveal grid grid-cols-1 gap-4" style={{ '--reveal-delay': '200ms' } as React.CSSProperties}>
+          {featured.map((study) => {
+            const Icon = study.icon;
+            return (
+              <li key={study.id}>
+                <button
+                  type="button"
+                  dir={direction}
+                  onClick={() => openDrawer(study)}
+                  className="w-full bg-surface border border-line rounded-2xl p-5 flex flex-col gap-3 hover:border-accent/40 transition-[border-color] outline-none focus-visible:[box-shadow:var(--shadow-focus-ring)]"
+                  style={{ textAlign: 'start' }}
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-xl bg-accent-faint border border-line flex items-center justify-center text-accent shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="flex flex-col min-w-0">
+                      <span className="text-base font-bold text-fg-0 leading-tight">{study.title}</span>
+                      <span className="text-[11px] font-mono text-accent-text uppercase tracking-wide truncate bidi-ltr" dir="ltr">
+                        {study.tags[0]}
+                      </span>
+                    </span>
+                  </span>
+                  <span className="text-sm text-fg-1 leading-relaxed line-clamp-3">{study.description}</span>
+                  <span className="text-xs text-fg-2 leading-relaxed line-clamp-2 border-s-2 border-[var(--ok)] ps-3">
+                    {study.impact}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+      <>
       {/* 4.7: canvas wrapper — height reserved to avoid CLS while the chunk loads */}
       <div
         ref={canvasRef}
@@ -230,6 +268,8 @@ export const Showcase = () => {
           {showcase.hint}
         </div>
       </div>
+      </>
+      )}
 
       {/* Compact "Also shipped" strip */}
       {compact.length > 0 && (
@@ -277,7 +317,7 @@ export const Showcase = () => {
         {caseStudies.map((study) => (
           <li key={study.id}>
             <a
-              href={study.details?.liveUrl ?? study.details?.githubUrl ?? '#'}
+              href={study.details?.liveUrl ?? study.details?.githubUrl ?? study.details?.packageUrl ?? '#'}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -445,6 +485,17 @@ export const Showcase = () => {
                     >
                       <Code2 className="w-4 h-4" />
                       {showcase.actions.github}
+                    </a>
+                  )}
+                  {selectedStudy.details?.packageUrl && (
+                    <a
+                      href={selectedStudy.details.packageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-raised hover:bg-line-strong text-fg-0 text-sm font-medium rounded-lg transition-colors border border-line-strong bidi-ltr"
+                    >
+                      <Package className="w-4 h-4" />
+                      {showcase.actions.npm}
                     </a>
                   )}
                 </div>

@@ -8,7 +8,7 @@
  * Examples of what localizes:   form labels, section descriptions, human confirmations.
  */
 
-export type CaseStudyIconKey = 'podcast' | 'dashboard' | 'globe' | 'map' | 'book' | 'controls' | 'credits' | 'link' | 'palette' | 'dice' | 'bot' | 'utensils' | 'send';
+export type CaseStudyIconKey = 'podcast' | 'dashboard' | 'globe' | 'map' | 'book' | 'controls' | 'credits' | 'link' | 'palette' | 'dice' | 'bot' | 'utensils' | 'send' | 'scroll' | 'brain' | 'cloud' | 'chat';
 
 export interface CaseStudyContent {
   id: string;
@@ -24,6 +24,8 @@ export interface CaseStudyContent {
     architecture: string[];
     githubUrl?: string;
     liveUrl?: string;
+    /** Package registry page (e.g. npm) for projects shipped as a package. */
+    packageUrl?: string;
   };
 }
 
@@ -111,6 +113,7 @@ export interface AppDictionary {
     actions: {
       liveSite: string;
       github: string;
+      npm: string;
     };
   };
   dossier: {
@@ -258,6 +261,21 @@ export interface AdminDictionary {
     quickNewQuote: string;
     recentQuotes: string;
     emptyHint: string;
+    quickNewClient: string;
+    statPipeline: string;
+    statPipelineHint: string;
+    statWon: string;
+    statWonHint: string;
+    statWinRate: string;
+    statWinRateHint: string;
+    statWinRateEmpty: string;
+    needsAttention: string;
+    attentionEmpty: string;
+    /** {days} is replaced with a number. */
+    reasonFollowUp: string;
+    reasonExpired: string;
+    reasonStaleDraft: string;
+    viewAll: string;
   };
   clients: {
     title: string;
@@ -301,6 +319,13 @@ export interface AdminDictionary {
     colTotal: string;
     colUpdated: string;
     untitled: string;
+    searchPlaceholder: string;
+    filterAll: string;
+    noMatches: string;
+    colActions: string;
+    duplicate: string;
+    delete: string;
+    deleteConfirm: string;
   };
   settings: {
     title: string;

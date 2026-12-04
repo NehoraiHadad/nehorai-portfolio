@@ -86,6 +86,10 @@ function localeTags(category: string, lang: AgentLocale): string[] {
 // Visitors can use a project's Hebrew name even when the UI is English.
 const PROJECT_ALIASES: Record<string, string[]> = {
   maane: ['מענה'],
+  kuntres: ['קונטרס', 'booklet', 'booklets', 'חוברות'],
+  neo: ['ניאו', 'נאו', 'neo-agent', 'personal agent'],
+  shamayim: ['shamayim', 'שמיים'],
+  yahad: ['yahad', 'yachad', 'יחד', 'family chat'],
 };
 
 function deriveChunks(dict: AppDictionary, lang: AgentLocale): KnowledgeChunk[] {
@@ -127,6 +131,7 @@ function deriveChunks(dict: AppDictionary, lang: AgentLocale): KnowledgeChunk[] 
       );
       if (study.details.liveUrl) parts.push(`Live: ${study.details.liveUrl}`);
       if (study.details.githubUrl) parts.push(`Code: ${study.details.githubUrl}`);
+      if (study.details.packageUrl) parts.push(`Package: ${study.details.packageUrl}`);
     }
     chunks.push({
       id: `project-${study.id}-${lang}`,
@@ -143,7 +148,7 @@ function deriveChunks(dict: AppDictionary, lang: AgentLocale): KnowledgeChunk[] 
         ...localeTags('projects', lang),
       ],
       content: parts.join('\n'),
-      url: study.details?.liveUrl ?? study.details?.githubUrl,
+      url: study.details?.liveUrl ?? study.details?.githubUrl ?? study.details?.packageUrl,
       public: true,
     });
   }

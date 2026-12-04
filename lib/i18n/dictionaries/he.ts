@@ -18,7 +18,7 @@ export const heDictionary: AppDictionary = {
   meta: {
     title: 'Nehorai Hadad — מהנדס AI',
     description:
-      'מהנדס AI עם עומק תשתיתי — בונה agents, pipelines על AWS, תיאום MCP ומערכות Full-Stack.',
+      'מהנדס AI עם עומק תשתיתי. בונה מוצרי AI בפרודקשן, סוכנים, כלי MCP, אפליקציות edge ומערכות web מקצה לקצה.',
   },
   navigation: {
     eyebrow: 'Nehorai Hadad // מהנדס AI, מפתח Full-Stack',
@@ -33,7 +33,7 @@ export const heDictionary: AppDictionary = {
     rotatingWords: ['סוכנים.', 'תהליכי עבודה.', 'ממשקים.', 'מערכות.'],
     statusLabels: ['זמין לעבודה', 'זמין לפרויקטים'],
     titlePrefix: 'בונה',
-    subtitle: 'מהנדס AI עם עומק תשתיתי. אני בונה agents, workflows ומערכות Full-Stack.',
+    subtitle: 'מהנדס AI עם עומק תשתיתי. אני בונה סוכנים, תהליכי עבודה ומערכות web מקצה לקצה.',
     primaryCta: 'לראות מה בניתי',
     secondaryCta: 'הורד קורות חיים',
   },
@@ -44,7 +44,7 @@ export const heDictionary: AppDictionary = {
   showcase: {
     sectionMarker: '02 — PROJECTS',
     title: 'פרויקטים נבחרים',
-    description: 'מערכות שנמסרו — pipelines של AI על AWS, תיאום agents דרך MCP, SaaS על ה-edge, ספריית npm שפורסמה, ואתרי לקוחות ב-production.',
+    description: 'מערכות שנמסרו: מוצרי AI בפרודקשן, סוכן אישי שמפורסם ב-npm, אפליקציות edge על Cloudflare, pipelines של AI על AWS ואתרי לקוחות.',
     compactTitle: 'עוד עבודות',
     compactDescription: 'אתרי לקוחות ופרויקטי צד באוויר.',
     hint: 'לחץ על node כדי לפתוח את פרטי הפרויקט',
@@ -65,6 +65,7 @@ export const heDictionary: AppDictionary = {
     actions: {
       liveSite: 'פתח אתר חי',
       github: 'צפה ב-GitHub',
+      npm: 'צפה ב-npm',
     },
   },
   dossier: {
@@ -73,11 +74,11 @@ export const heDictionary: AppDictionary = {
     availability: 'זמין · היברידי / Remote',
     titleLines: ['פתוח', 'להזדמנויות'],
     titleHighlight: 'הנכונות.',
-    description: 'תפקידי Full-Stack + AI. בונים מוצרי AI, אוטומציה או תשתית web מודרנית? בואו נדבר.',
+    description: 'מחפשים מהנדס AI ו-Full-Stack? בונים מוצר AI, אוטומציה או תשתית web מודרנית? בואו נדבר.',
     stackLines: [
-      { tag: 'AI', stack: 'LangGraph · AgentCore · MCP · RAG' },
-      { tag: 'WEB', stack: 'Next.js · React · TypeScript · Python' },
-      { tag: 'INFRA', stack: 'Oracle Cloud · Docker · PM2 · On-prem' },
+      { tag: 'AI', stack: 'Claude · Gemini · MCP · RAG · Evals' },
+      { tag: 'WEB', stack: 'Next.js · React · TypeScript · Node' },
+      { tag: 'INFRA', stack: 'AWS · Cloudflare · Vercel · On-prem' },
     ],
     resumeCta: 'הורד קורות חיים',
     resumeOptions: [
@@ -172,7 +173,7 @@ export const heDictionary: AppDictionary = {
     },
   },
   footer: {
-    copyrightTemplate: '© {year} Nehorai Hadad.',
+    copyrightTemplate: '© {year} נהוראי חדד',
   },
   ownerContact: {
     email: 'nehorai.hadad@gmail.com',
@@ -192,9 +193,9 @@ export const heDictionary: AppDictionary = {
       icon: 'bot',
       details: {
         challenge:
-          'סוכן ידע שעונה בקול המשתמש חייב להישאר מגודרק — בלי עובדות מומצאות, בלי נושאים אסורים, בלי שליחות כפולות.',
+          'סוכן ידע שעונה בקול המשתמש חייב להישאר מעוגן במקורות — בלי עובדות מומצאות, בלי נושאים אסורים, בלי שליחות כפולות.',
         solution:
-          'retrieval grounding עם שופט grounding עצמאי וסבב refine יחיד שומר את התשובות בתוך המקורות; שער נושאים אסורים דטרמיניסטי ולולאת כלים מבוקרת תוחמים את ההתנהגות; אינדוקס מבוסס content-hash ומודע-מודל שומר atomic claims; debounced batching ושליחה idempotent הופכים שליחות WhatsApp ל-exactly-once.',
+          'retrieval grounding עם שופט grounding עצמאי וסבב refine יחיד שומר את התשובות בתוך המקורות; שער נושאים אסורים דטרמיניסטי ולולאת כלים מבוקרת תוחמים את ההתנהגות; אינדוקס מבוסס content-hash ומודע-מודל שומר atomic claims; debounced batching ושליחה idempotent הופכים שליחות WhatsApp ל-exactly-once. עסקים מחברים את מספר ה-WhatsApp שלהם דרך Embedded Signup של Meta עם Coexistence, ובדיקת תקינות הערוץ מציגה שגיאות של Meta במקום "מחובר" שגוי.',
         architecture: [
           'סוכן WhatsApp + web',
           'Retrieval grounding (RAG)',
@@ -202,8 +203,89 @@ export const heDictionary: AppDictionary = {
           'שער נושאים אסורים דטרמיניסטי',
           'אינדוקס content-hash · atomic claims',
           'שליחה idempotent',
+          'חיבור WhatsApp Business (Embedded Signup + Coexistence)',
         ],
         liveUrl: 'https://maane.app',
+      },
+    },
+    {
+      id: "kuntres",
+      title: "קונטרס",
+      tier: "featured",
+      description:
+        "פלטפורמת AI בפרודקשן שהופכת שיעורים מוקלטים בעברית לחוברות ערוכות ומוכנות להדפסה, בסגנון של כל לקוח: תמלול, כותב רב-שלבי, אימות מקורות מצוטטים וייצוא ל-Word ו-PDF.",
+      impact:
+        "חוברות נמסרות ללקוחות מאז אוקטובר 2026. כיול פרסונה לכל לקוח לומד מחוברות קודמות ומהתיקונים של הלקוח עצמו, ו-replay של תשובות שמורות מריץ את כל ה-pipeline מחדש בלי עלות מודל, לבדיקות רגרסיה.",
+      tags: ["Production", "Multi-stage LLM", "עברית", "Next.js", "Supabase"],
+      icon: "scroll",
+      details: {
+        challenge:
+          "כדי להפוך שעה של עברית מדוברת לחוברת שאפשר להוציא לאור צריך מבנה, נאמנות למקורות, פסוקים מנוקדים, הערות שוליים ועימוד להדפסה. והתוצאה צריכה להישמע כמו המרצה, לא כמו מודל.",
+        solution:
+          "מנוע רב-שלבי עם גרסאות: מתווה, כתיבת פרקים, בדיקה ותיקון, איתור מקורות מצוטטים ואימותם. פרסונה לכל לקוח מכוונת אותו, והיא מכוילת מחוברות קודמות ומהתיקונים של הלקוח. הבדיקה נעשית בעורך טקסט עשיר. קובץ ה-DOCX נבנה מעץ מסמך מאושר, וה-PDF מופק עם עמודי שער מעוצבים. CLI לסוכנים עובד מול אותו /v1 API שהממשק משתמש בו, והתוצרים מקבלים ציון מול חוברות ייחוס.",
+        architecture: [
+          "Next.js על Vercel",
+          "Supabase Postgres",
+          "תמלול (Soniox)",
+          "מודלי Anthropic Claude",
+          "מונורפו TypeScript: engine · persona · export",
+          "עורך Tiptap",
+          "ייצוא DOCX + PDF",
+          "יותר מ-10 אלף בדיקות · replay ללא עלות",
+        ],
+      },
+    },
+    {
+      id: "neo",
+      title: "Neo",
+      tier: "featured",
+      description:
+        "סוכן AI אישי self-hosted: daemon שרץ ברקע עם זיכרון, skills, דשבורד web חי וערוצי Telegram ו-WhatsApp, שגם מעביר משימות קוד ל-Claude Code, ל-Codex ולכלי קוד נוספים.",
+      impact:
+        "מפורסם ב-npm בשם ‎@nehoraihadad/neo-agent. שער שחרור של יותר מ-22 אלף בדיקות. החבילה ירדה מ-199MB ל-12MB אחרי תיקון build שהפך כל קובץ מקור ל-entry point נפרד.",
+      tags: ["Agent runtime", "TypeScript", "MCP", "Telegram", "npm"],
+      icon: "brain",
+      details: {
+        challenge:
+          "סוכן שרץ כל היום צריך לשרוד הפעלות מחדש, התנגשויות ותורות שיצאו משליטה, להיות זמין לבעלים מכל מכשיר ולשמור הקשר, בלי להפוך לערימה שבירה של שירותים.",
+        solution:
+          "daemon יחיד (משימה מתוזמנת ב-Windows או systemd) עם מצב שנשמר בקבצים במקום שירות מסד נתונים, דשבורד web וערוץ Telegram עם עצירה שרק הבעלים יכול להפעיל. הזיכרון מחובר דרך hooks בסגנון Claude Code למאגר זיכרון משותף, לוח משימות חשוף ב-MCP, ושכבת code harness מעבירה עבודה לכלי קוד. גרסאות חתומות עם קידום ו-rollback, ובדיקת עומס עם כותבים במקביל: 1,813 כתיבות, אפס התנגשויות נעילה.",
+        architecture: [
+          "Node 22 · TypeScript · pnpm",
+          "daemon ברקע + דשבורד web",
+          "ערוצי Telegram ו-WhatsApp",
+          "זיכרון מבוסס hooks",
+          "לוח משימות ב-MCP",
+          "Code harness: Claude Code · Codex · OpenCode",
+          "גרסאות חתומות + rollback",
+        ],
+        packageUrl: "https://www.npmjs.com/package/@nehoraihadad/neo-agent",
+      },
+    },
+    {
+      id: "shamayim",
+      title: "שמיים",
+      tier: "featured",
+      description:
+        "אפליקציית מזג אוויר בעברית שהמסך הראשי שלה הוא ציור canvas חי של השמיים והנוף האמיתיים במקום שלך: עננים, גשם, ערפל, שמש וירח שמצוירים מנתוני תחזית חיים.",
+      impact:
+        "Cloudflare Worker אחד מגיש גם את האפליקציה וגם את ה-API מאחורי cache משותף ב-edge, כך שהתעבורה לספק הנתונים גדלה לפי מספר המקומות ולא לפי מספר המשתמשים. כ-1,300 בדיקות, צילומי ייחוס ברמת הפיקסל ותקציבי ביצועים רצים ב-CI.",
+      tags: ["Canvas 2D", "Cloudflare Workers", "React + Vite", "PWA", "RTL"],
+      icon: "cloud",
+      details: {
+        challenge:
+          "אפליקציות מזג אוויר הן בדרך כלל יפות או ברורות, לא שתיהן. המטרה: סצנה שנאמנה לנתונים בכל שעה, ותחזית שנשארת מדויקת ברמה המקומית.",
+        solution:
+          "מנוע ציור canvas דטרמיניסטי שמונע ממודל עולם (טופוגרפיה מנתוני גובה, כיסוי קרקע ומצב מזג האוויר), עם ציר זמן לגלילה בין השעות ושני סגנונות ציור לאותו עולם שהמשתמשים בוחרים ביניהם בהצבעה. ה-Worker מעביר את Open-Meteo דרך KV וה-cache ב-edge, ו-cron שעתי מתקן סטייה מקומית של התחזית מול תחנות השירות המטאורולוגי.",
+        architecture: [
+          "React · TypeScript · Vite",
+          "מנוע ציור Canvas 2D (צבע ב-OKLab)",
+          "Cloudflare Worker + static assets",
+          "Workers KV + cron",
+          "Open-Meteo + תחנות השירות המטאורולוגי",
+          "CI עם צילומי ייחוס + תקציבי ביצועים",
+        ],
+        liveUrl: "https://shamayim.nehoraihadad.com",
       },
     },
     {
@@ -238,7 +320,7 @@ export const heDictionary: AppDictionary = {
     {
       id: 'agendo',
       title: 'Agendo',
-      tier: 'featured',
+      tier: 'compact',
       description:
         'דשבורד self-hosted לתזמור agents לקידוד AI — Claude, Codex, Gemini — מממשק יחיד בסגנון Kanban עם אינטגרציית MCP.',
       impact: 'מבטל את הצורך ללהטט בין כמה CLIs; agents משתפים לוח משימות ומתאמים דרך MCP.',
@@ -258,9 +340,9 @@ export const heDictionary: AppDictionary = {
       title: 'Story Creator',
       tier: 'featured',
       description:
-        'מוצר AI ליצירת ספרי ילדים שממיר תמונה של הילד לספר מאויר אישי עם עקביות דמויות, חוויית שימוש דו-לשונית ו-wizard רב-שלבי שניתן להמשיך ממנו.',
+        'מוצר AI ליצירת ספרי ילדים שהופך תמונה של הילד לספר מאויר אישי עם עקביות דמויות, חוויית שימוש דו-לשונית ו-wizard רב-שלבי שאפשר להמשיך ממנו, ואפשר להזמין ממנו עותקים מודפסים ישירות מהאפליקציה.',
       impact:
-        'מדגים הנדסת מוצר AI מקצה לקצה: auth, מערכת credits, persistence, בדיקות, וזרימת יצירת תמונות ברמת production בתוך אפליקציה אחת.',
+        'הנדסת מוצר AI מקצה לקצה: auth, credits שמקושרים לתשלום שממנו הגיעו, persistence, בדיקות, pipeline תמונות ברמת production, ועגלת הדפסה לפי דרישה שמפיקה קבצי דפוס אחרי התשלום.',
       tags: ['Next.js 16', 'Gemini', 'Firebase', 'NextAuth.js 5', 'Playwright'],
       icon: 'book',
       details: {
@@ -283,9 +365,34 @@ export const heDictionary: AppDictionary = {
       },
     },
     {
+      id: "yahad",
+      title: "יחד",
+      tier: "featured",
+      description:
+        "אפליקציית הודעות משפחתית שנותנת לבני משפחה לא טכנולוגיים צ'אט פשוט ונוח לטאבלט מעל WhatsApp. היא מותקנת על מחשב ביתי ומתעדכנת לבד.",
+      impact:
+        "התקנה עם אישור הרשאה אחד, ואחריה עדכונים חתומים אוטומטיים עם rollback. זמן ההתקנה ירד מכ-9 דקות לכ-3, וחבילת השרת ירדה מכ-5,700 קבצים ל-216.",
+      tags: ["Fastify", "React", "WhatsApp", ".NET installer", "Auto-update"],
+      icon: "chat",
+      details: {
+        challenge:
+          "תוכנה למשפחה צריכה להיות מותקנת פעם אחת ולא לדרוש טכנאי אף פעם: על מחשב Windows רגיל, בלי שאף אחד מחובר, ברשת ביתית.",
+        solution:
+          "אפליקציית Fastify ו-React שמחוברת ל-WhatsApp ורצה כשירותי Windows עם HTTPS מקומי. מתקין ו-updater ב-.NET מפיצים מניפסטים חתומים עם מסלולים נפרדים לתשתית ולאפליקציה, מאפשרים תיקון ושדרוג במקום התקנה מחדש, ומבצעים rollback אוטומטי. עיבוד המדיה עבר לדפדפן, וכך FFmpeg הוסר לגמרי. ה-CI מריץ מחזור מלא של התקנה, הסרה והתקנה מחדש על מחשב Windows אמיתי.",
+        architecture: [
+          "Node 24 · TypeScript · Fastify",
+          "React + Vite",
+          "WhatsApp (Baileys)",
+          "מתקין + updater ב-C# / .NET 10",
+          "HTTPS מקומי עם Caddy",
+          "גרסאות חתומות · CI על Windows",
+        ],
+      },
+    },
+    {
       id: 'freckle',
       title: 'Freckle',
-      tier: 'featured',
+      tier: 'compact',
       description:
         'דשבורד אדמין מרכזי שבונה את כל ה-UI שלו בזמן ריצה מתוך ה-OpenAPI spec של כל מוצר — בלי מסכים שמקודדים ידנית לכל מוצר. מוסיפים API תואם ו-Freckle מרנדר את הטבלאות, הטפסים ומסכי הפירוט אוטומטית.',
       impact: 'חיבור מוצר חדש מסתכם בהפניית Freckle ל-OpenAPI spec שלו — אפס UI אדמין ייעודי לכתוב.',
@@ -339,7 +446,7 @@ export const heDictionary: AppDictionary = {
     {
       id: 'maklikim',
       title: 'Maklikim',
-      tier: 'featured',
+      tier: 'compact',
       description:
         'מנהל smart-links, QR וקמפיינים מרובה-tenants שרץ כולו על ה-edge של Cloudflare — Workers לניתוב ול-UI מרונדר בשרת, D1 לנתונים, KV ל-rate limiting, ו-R2 ללוגואים של tenants.',
       impact: 'SaaS מלא מרובה-tenants על ה-edge — זול להפעלה, מהיר בכל מקום, בלי שרת origin.',
@@ -476,12 +583,12 @@ export const heDictionary: AppDictionary = {
     },
   ],
   skills: [
-    { category: 'AI & Agents', items: ['LangGraph', 'AWS AgentCore', 'Strands Agents SDK', 'MCP', 'RAG + pgvector'] },
-    { category: 'Full-Stack Web', items: ['Next.js 15/16', 'React 19', 'TypeScript', 'Tailwind + shadcn/ui'] },
-    { category: 'Backend & Data', items: ['Node.js', 'Python', 'PostgreSQL', 'Supabase + Drizzle'] },
+    { category: 'AI & Agents', items: ['Claude + Gemini APIs', 'Multi-stage LLM pipelines', 'MCP servers + tools', 'RAG + eval suites', 'LangGraph · AgentCore'] },
+    { category: 'Full-Stack Web', items: ['Next.js 16 · React 19', 'TypeScript', 'Vite · Canvas 2D', 'Tailwind + shadcn/ui'] },
+    { category: 'Backend & Data', items: ['Node.js · Fastify', 'Python', 'PostgreSQL (Supabase, Neon)', 'Drizzle ORM'] },
     {
       category: 'Cloud & Infra',
-      items: ['AWS (Lambda, SQS, SES, DynamoDB)', 'Docker + PM2', '7+ years of on-prem datacenter', 'Server hardware & physical infra'],
+      items: ['AWS (Lambda, SQS, SES, DynamoDB)', 'Cloudflare Workers + KV', 'Vercel · Docker', '7+ years of on-prem datacenter'],
     },
   ],
   admin: {
@@ -516,6 +623,20 @@ export const heDictionary: AppDictionary = {
       quickNewQuote: 'הצעה חדשה',
       recentQuotes: 'הצעות אחרונות',
       emptyHint: 'אין עדיין הצעות מחיר. צור את ההצעה הראשונה שלך כדי להתחיל.',
+      quickNewClient: 'לקוח חדש',
+      statPipeline: 'ממתינות לתשובה',
+      statPipelineHint: 'סה״כ הצעות שנשלחו',
+      statWon: 'נסגרו',
+      statWonHint: 'סה״כ הצעות שאושרו',
+      statWinRate: 'אחוז סגירה',
+      statWinRateHint: 'אושרו מתוך שהוכרעו',
+      statWinRateEmpty: 'עוד אין הכרעות',
+      needsAttention: 'דורש טיפול',
+      attentionEmpty: 'הכול מטופל — אין כרגע משהו שמחכה לך.',
+      reasonFollowUp: 'נשלחה לפני {days} ימים ועדיין אין תשובה. כדאי לעשות follow-up.',
+      reasonExpired: 'התוקף פג לפני {days} ימים. כדאי לחדש או לסמן כפגה.',
+      reasonStaleDraft: 'טיוטה שלא נגעו בה {days} ימים.',
+      viewAll: 'כל ההצעות',
     },
     clients: {
       title: 'לקוחות',
@@ -559,6 +680,13 @@ export const heDictionary: AppDictionary = {
       colTotal: 'סה״כ',
       colUpdated: 'עודכן',
       untitled: 'הצעה ללא שם',
+      searchPlaceholder: 'חיפוש לפי לקוח, מספר או פרויקט…',
+      filterAll: 'הכול',
+      noMatches: 'אין הצעות שמתאימות לחיפוש.',
+      colActions: 'פעולות',
+      duplicate: 'שכפול',
+      delete: 'מחיקה',
+      deleteConfirm: 'למחוק את ההצעה לצמיתות? קישור האישור הציבורי שלה יפסיק לעבוד.',
     },
     settings: {
       title: 'הגדרות',
@@ -576,10 +704,7 @@ export const heDictionary: AppDictionary = {
       saved: 'נשמר',
       comingSoon: 'בקרוב',
       comingSoonItems: [
-        'שמירה במסד נתונים',
-        'יצירת PDF (שרת)',
         'שליחת אימייל',
-        'קישור אישור חתום ציבורי',
         'אינטגרציית SUMIT',
         'פורטל לקוחות',
         'יומן ביקורת (Audit log)',

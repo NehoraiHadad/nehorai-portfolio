@@ -1478,7 +1478,7 @@ export const Hero = () => {
   }, []);
 
   return (
-    <section className="pt-32 pb-24 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 min-h-[90vh]">
+    <section className="pt-32 pb-24 px-6 max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 min-h-[90vh]">
       <IlluminationBackground />
       {/* Text Content */}
       <m.div
@@ -1504,7 +1504,7 @@ export const Hero = () => {
           </span>
         </m.div>
 
-        <h1 className="display text-5xl md:text-7xl text-fg-0 mb-6 leading-tight">
+        <h1 className="display text-5xl md:text-7xl text-fg-0 mb-6 leading-[1.02] flex flex-col items-start">
           <m.div variants={wordVariants} initial="hidden" animate="show" className="inline-block overflow-hidden pb-2">
             {hero.titlePrefix.split('').map((char, i) => (
               <m.span key={i} variants={charVariants} className="inline-block">
@@ -1512,7 +1512,6 @@ export const Hero = () => {
               </m.span>
             ))}
           </m.div>
-          <br />
           {/* 2.4: sr-only span gives screen readers the static first word */}
           <span className="sr-only">{hero.rotatingWords[0]}</span>
           <m.div variants={item} className="inline-block overflow-hidden pb-2" aria-hidden="true">

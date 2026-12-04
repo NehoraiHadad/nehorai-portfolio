@@ -2,8 +2,16 @@
 
 import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin/auth';
-import { upsertQuote, deleteQuote, shareQuote } from '@/lib/admin/db/queries';
+import {
+  upsertQuote,
+  deleteQuote,
+  shareQuote,
+  getQuote,
+  allocateQuoteNumber,
+} from '@/lib/admin/db/queries';
+import { duplicateQuote } from '@/lib/admin/insights';
 import { buildShareUrl, resolveShareOrigin } from '@/lib/admin/share-url';
 import type { QuoteDoc } from '@/lib/admin/types';
 
@@ -24,6 +32,21 @@ export async function deleteQuoteAction(id: string): Promise<void> {
   await deleteQuote(email, id);
   revalidatePath('/admin/quotes');
   revalidatePath('/admin');
+}
+
+/**
+ * Copy an existing quote into a new draft with a freshly allocated number, then
+ * open it in the builder. Owner-scoped: getQuote only returns the caller's rows.
+ */
+export async function duplicateQuoteAction(id: string): Promise<void> {
+  const { email } = await requireAdmin();
+  const source = await getQuote(email, id);
+  if (!source) throw new Error('Quote not found.');
+  const number = await allocateQuoteNumber(email, new Date().getFullYear());
+  const saved = await upsertQuote(email, duplicateQuote(source, number));
+  revalidatePath('/admin/quotes');
+  revalidatePath('/admin');
+  redirect(`/admin/quotes/${saved.id}`);
 }
 
 /**
