@@ -286,6 +286,7 @@ export const heDictionary: AppDictionary = {
           "CI עם צילומי ייחוס + תקציבי ביצועים",
         ],
         liveUrl: "https://shamayim.nehoraihadad.com",
+        githubUrl: "https://github.com/NehoraiHadad/shamayim",
       },
     },
     {
@@ -387,6 +388,7 @@ export const heDictionary: AppDictionary = {
           "HTTPS מקומי עם Caddy",
           "גרסאות חתומות · CI על Windows",
         ],
+        githubUrl: "https://github.com/NehoraiHadad/yahad",
       },
     },
     {

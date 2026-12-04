@@ -287,6 +287,7 @@ export const enDictionary: AppDictionary = {
           "Pixel-reference CI + perf budgets",
         ],
         liveUrl: "https://shamayim.nehoraihadad.com",
+        githubUrl: "https://github.com/NehoraiHadad/shamayim",
       },
     },
     {
@@ -388,6 +389,7 @@ export const enDictionary: AppDictionary = {
           "Caddy local HTTPS",
           "Signed releases · Windows CI",
         ],
+        githubUrl: "https://github.com/NehoraiHadad/yahad",
       },
     },
     {
