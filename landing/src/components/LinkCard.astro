@@ -16,7 +16,7 @@ const target = link.external ? "_blank" : undefined;
 ---
 
 <a
-  class="link-card card"
+  class="link-card ds-card ds-focus"
   href={link.href}
   rel={rel}
   target={target}
@@ -37,7 +37,7 @@ const target = link.external ? "_blank" : undefined;
 </a>
 
 <style>
-  .link-card {
+  :where(.link-card) {
     position: relative;
     display: flex;
     align-items: center;
@@ -60,14 +60,28 @@ const target = link.external ? "_blank" : undefined;
     visibility: hidden;
   }
 
-  .link-card.is-revealed {
+  /* Keep the scoped reveal weaker than the global active World and deck rules. */
+  :where(.link-card.is-revealed) {
     opacity: 1;
     transform: translateY(0) scale(1);
     pointer-events: auto;
     visibility: visible;
   }
 
-  .link-card:hover {
+  /* The shared card owns the fill, border and radius. Keep the resting
+     shadow below the global active and ink-drawing treatments. */
+  :where(.link-card:not(:focus-visible)) {
+    box-shadow: var(--shadow-1);
+  }
+
+  /* Keep keyboard focus visible even when a World or hover owns box-shadow. */
+  .link-card:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+    border-radius: var(--ds-card-radius);
+  }
+
+  .link-card.is-revealed:hover:not(:where(.is-active, .is-drawing)) {
     transform: translateY(-2px);
     border-color: var(--line-strong);
     box-shadow: var(--shadow-2), var(--shadow-glow-soft);

@@ -8,15 +8,20 @@ import type { QuoteDoc, QuoteStatus } from './types';
 export const FOLLOW_UP_AFTER_DAYS = 7;
 /** A draft untouched for this many days is probably forgotten. */
 export const STALE_DRAFT_AFTER_DAYS = 14;
+/** A sent quote whose validity ends within this many days is about to lapse. */
+export const EXPIRING_WITHIN_DAYS = 7;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export type AttentionReason = 'followUp' | 'expired' | 'staleDraft';
+export type AttentionReason = 'followUp' | 'expired' | 'expiringSoon' | 'staleDraft';
 
 export interface AttentionItem {
   quote: QuoteDoc;
   reason: AttentionReason;
-  /** Whole days since the relevant event (sent / valid-until / last edit). */
+  /**
+   * Whole days since the relevant event (sent / valid-until / last edit).
+   * For `expiringSoon`: calendar days left, 0 when today is the last valid day.
+   */
   days: number;
   total: number;
 }
@@ -46,6 +51,16 @@ export function isPastValidity(validUntil: string, now: Date): boolean {
   return end.getTime() < now.getTime();
 }
 
+/** Calendar days until the last valid day (0 = today); null without a valid date. */
+function daysUntilValidityEnds(validUntil: string, now: Date): number | null {
+  if (!validUntil) return null;
+  const lastDay = new Date(`${validUntil}T00:00:00`);
+  if (Number.isNaN(lastDay.getTime())) return null;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  // Rounded, because a day on which the clock changes is 23 or 25 hours long.
+  return Math.round((lastDay.getTime() - today.getTime()) / DAY_MS);
+}
+
 export function computeInsights(quotes: QuoteDoc[], now: Date = new Date()): QuoteInsights {
   const counts: Record<QuoteStatus, number> = {
     draft: 0,
@@ -71,6 +86,11 @@ export function computeInsights(quotes: QuoteDoc[], now: Date = new Date()): Quo
       }
     }
     if (q.status === 'sent') {
+      const daysLeft = daysUntilValidityEnds(q.validUntil, now);
+      if (daysLeft !== null && daysLeft <= EXPIRING_WITHIN_DAYS) {
+        attention.push({ quote: q, reason: 'expiringSoon', days: daysLeft, total });
+        continue;
+      }
       const days = daysBetween(q.sentAt ?? q.updatedAt, now);
       if (days >= FOLLOW_UP_AFTER_DAYS) attention.push({ quote: q, reason: 'followUp', days, total });
     } else if (q.status === 'draft') {
@@ -79,8 +99,13 @@ export function computeInsights(quotes: QuoteDoc[], now: Date = new Date()): Quo
     }
   }
 
-  const order: Record<AttentionReason, number> = { expired: 0, followUp: 1, staleDraft: 2 };
-  attention.sort((a, b) => order[a.reason] - order[b.reason] || b.days - a.days);
+  const order: Record<AttentionReason, number> = { expired: 0, expiringSoon: 1, followUp: 2, staleDraft: 3 };
+  // Longest-waiting first, except `expiringSoon`, where the fewest days left come first.
+  attention.sort(
+    (a, b) =>
+      order[a.reason] - order[b.reason] ||
+      (a.reason === 'expiringSoon' ? a.days - b.days : b.days - a.days),
+  );
 
   const decided = counts.approved + counts.rejected;
   return {

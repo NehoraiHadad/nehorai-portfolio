@@ -30,7 +30,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<'/admin
         <ThemeToggle />
       </div>
 
-      <div className="card w-full max-w-sm p-8 text-center">
+      <div data-ds="admin-login" className="ds-card w-full max-w-sm p-8 text-center">
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-[var(--r-2)] bg-accent text-[var(--fg-on-accent)] font-mono text-lg font-bold" aria-hidden="true">
           NH
         </span>
@@ -57,7 +57,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<'/admin
             await signIn('google', { redirectTo: '/admin' });
           }}
         >
-          <button type="submit" className="btn btn-secondary w-full">
+          <button type="submit" className="ds-button ds-button--secondary w-full">
             <GoogleIcon />
             {t.googleButton}
           </button>

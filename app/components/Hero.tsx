@@ -28,15 +28,15 @@ const ScrambleText = ({ words, isRtl, stopped }: { words: string[]; isRtl: boole
   const [text, setText] = useState(initialWord);
   const [targetWord, setTargetWord] = useState(initialWord);
 
-  useEffect(() => {
-    // 2.1 + 2.4: render final state immediately when reduced motion or stopped
-    if (prefersReduced || stopped) {
-      setText(finalWord);
-      setTargetWord(finalWord);
-      return;
-    }
+  // Keep the final word in state so resuming motion doesn't flash stale text.
+  const settled = prefersReduced || stopped;
+  if (settled && (text !== finalWord || targetWord !== finalWord)) {
+    setText(finalWord);
+    setTargetWord(finalWord);
+  }
 
-    if (words.length === 0) {
+  useEffect(() => {
+    if (settled || words.length === 0) {
       return;
     }
 
@@ -97,7 +97,7 @@ const ScrambleText = ({ words, isRtl, stopped }: { words: string[]; isRtl: boole
       clearInterval(cycleInterval);
       clearInterval(scrambleInterval);
     };
-  }, [words, prefersReduced, stopped, finalWord]);
+  }, [words, settled, finalWord]);
 
   return (
     <span className="relative inline-block whitespace-nowrap" aria-hidden="true">
@@ -1052,7 +1052,6 @@ const IlluminationBackground = () => {
     const ids = new Set([...must.map(e => e.id), ...rest]);
     // Client-only randomization, guarded to run once — keeps SSR markup stable
     // and avoids a hydration mismatch from Math.random differing server/client.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisibleElements(STAGE_ELEMENTS.filter(e => ids.has(e.id)));
   }, []);
 

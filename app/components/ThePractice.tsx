@@ -18,6 +18,7 @@ export const ThePractice = () => {
   return (
     <section
       id="practice"
+      data-ds="practice"
       ref={ref}
       className="py-24 px-6 relative z-10 border-y border-line bg-[var(--bg-1)]/30"
     >
@@ -37,7 +38,7 @@ export const ThePractice = () => {
           {skills.map((skillGroup, idx) => (
             <m.div
               key={idx}
-              className={`reveal-pop card p-6 transition-colors duration-200${hoveredIdx === idx ? ' is-spotlit' : ''}`}
+              className={`reveal-pop ds-card p-6 transition-colors duration-200${hoveredIdx === idx ? ' is-spotlit' : ''}`}
               style={{ '--reveal-delay': `${idx * 100}ms` } as React.CSSProperties}
               onHoverStart={() => setHoveredIdx(idx)}
               onHoverEnd={() => setHoveredIdx(null)}

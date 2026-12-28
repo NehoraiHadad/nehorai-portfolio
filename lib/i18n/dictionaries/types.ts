@@ -274,6 +274,9 @@ export interface AdminDictionary {
     /** {days} is replaced with a number. */
     reasonFollowUp: string;
     reasonExpired: string;
+    reasonExpiringSoon: string;
+    reasonExpiringTomorrow: string;
+    reasonExpiringToday: string;
     reasonStaleDraft: string;
     viewAll: string;
   };

@@ -7,5 +7,8 @@
 .agendo
 skills-lock.json
 
-# Separate Cloudflare Pages project — not part of the Vercel/Next.js build
-landing
+# Keep the separate Astro project out of Vercel except for the shared CSS import.
+/landing/*
+!/landing/design-system/
+/landing/design-system/*
+!/landing/design-system/system.css

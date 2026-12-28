@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../landing/design-system/system.css";
 
 /* ============================================================
    Nehorai — Design Tokens (ported from the design-system bundle

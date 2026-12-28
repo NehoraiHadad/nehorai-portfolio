@@ -29,7 +29,7 @@ const t = STRINGS[locale];
 const VIDEO = { mode: "alpha" as const, ...VIDEOS[DEFAULT_VER] };
 ---
 
-<main class="welcome u-container">
+<main class="welcome u-container ds-copy" data-ds="landing">
   <a class="welcome__corner-brand" href="/" aria-label="Nehorai">
     <img src="/brand/monogram-dark.svg" alt="" width="40" height="40" />
   </a>
@@ -93,7 +93,7 @@ const VIDEO = { mode: "alpha" as const, ...VIDEOS[DEFAULT_VER] };
           <button type="button" class="vote__opt" data-ver="v1">v1</button>
           <button type="button" class="vote__opt is-on" data-ver="v2">v2</button>
         </div>
-        <button type="button" class="vote__cast" data-cast>{t.vote.cast}</button>
+        <button type="button" class="vote__cast ds-button" data-cast>{t.vote.cast}</button>
       </div>
       <p class="vote__tally" data-tally hidden aria-live="polite"></p>
     </div>
@@ -315,17 +315,13 @@ const VIDEO = { mode: "alpha" as const, ...VIDEOS[DEFAULT_VER] };
     background: var(--w-accent, #6ea8fe);
     color: #04111f;
   }
+  /* Use the shared button geometry and typography, with the local World skin. */
   .vote__cast {
     appearance: none;
-    font: inherit;
-    font-size: var(--t-13, 0.8rem);
-    font-weight: 600;
-    padding: 6px 16px;
-    border-radius: 999px;
-    cursor: pointer;
+    border-radius: var(--ds-pill);
     color: var(--fg-1);
     background: transparent;
-    border: 1px solid color-mix(in oklab, var(--w-accent, #6ea8fe) 55%, transparent);
+    border-color: color-mix(in oklab, var(--w-accent, #6ea8fe) 55%, transparent);
     transition: background var(--dur-2) var(--ease-out), color var(--dur-2),
       opacity var(--dur-2);
   }

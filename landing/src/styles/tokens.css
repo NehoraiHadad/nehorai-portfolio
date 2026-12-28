@@ -1,8 +1,7 @@
 /* ============================================================
-   Nehorai — Design Tokens
-   Ported verbatim from the portfolio's app/globals.css (:root block)
-   so nehoraihadad.com (landing) and ai.nehoraihadad.com (portfolio)
-   share one visual language: deep navy -> electric blue -> ice highlights.
+   Nehorai — Legacy landing tokens
+   Keep these values for World choreography, the stage and non-opted-in UI.
+   Shared semantic tokens and recipes live in landing/design-system/system.css.
 
    Difference from the portfolio: fonts here come from @fontsource-variable
    (self-hosted, no next/font), so the --font-* vars point at the

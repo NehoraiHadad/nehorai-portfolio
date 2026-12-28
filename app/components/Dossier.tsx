@@ -439,6 +439,7 @@ export const Dossier = () => {
                   {initialized && !isSubmitting && !isSubmitted && (
                     <m.form
                       key="form"
+                      data-ds="dossier"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
@@ -462,8 +463,7 @@ export const Dossier = () => {
                           disabled={isSubmitting}
                           placeholder={dossier.form.namePlaceholder}
                           dir={isRtl ? 'rtl' : 'ltr'}
-                          className="w-full bg-transparent border-0 border-b border-line focus:border-accent/40 text-fg-0 text-sm font-mono py-2 placeholder:text-fg-3 focus:outline-none transition-colors disabled:opacity-40"
-                          style={{ textAlign: isRtl ? 'right' : 'left' }}
+                          className="ds-input ds-input--line font-mono text-sm [padding-inline:0]"
                         />
                       </div>
 
@@ -484,8 +484,7 @@ export const Dossier = () => {
                           disabled={isSubmitting}
                           placeholder={dossier.form.emailPlaceholder}
                           dir="ltr"
-                          className="w-full bg-transparent border-0 border-b border-line focus:border-accent/40 text-fg-0 text-sm font-mono py-2 placeholder:text-fg-3 focus:outline-none transition-colors disabled:opacity-40 bidi-ltr"
-                          style={{ textAlign: 'left' }}
+                          className="ds-input ds-input--line font-mono text-sm [padding-inline:0] bidi-ltr"
                         />
                       </div>
 
@@ -505,8 +504,7 @@ export const Dossier = () => {
                           disabled={isSubmitting}
                           placeholder={dossier.form.messagePlaceholder}
                           dir={isRtl ? 'rtl' : 'ltr'}
-                          className="w-full bg-surface/30 border border-line rounded-lg px-3 py-3 text-fg-0 text-sm font-mono placeholder:text-fg-3 focus:border-accent/40 focus:bg-surface/40 focus:outline-none transition-colors resize-none disabled:opacity-40 min-h-[96px]"
-                          style={{ textAlign: isRtl ? 'right' : 'left' }}
+                          className="ds-input resize-none font-mono text-sm [min-block-size:6rem] [padding-block:0.75rem]"
                         />
                       </div>
 
@@ -528,7 +526,7 @@ export const Dossier = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="flex items-center justify-center gap-2 py-3 rounded-lg font-mono text-[11px] uppercase tracking-widest border border-accent/25 text-accent bg-accent/5 hover:bg-accent hover:text-[var(--fg-on-accent)] hover:border-accent transition-[background-color,border-color,color] duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                        className="ds-button ds-button--secondary font-mono text-[11px] uppercase tracking-widest"
                       >
                         <Send className="w-3.5 h-3.5" />
                         {dossier.form.submitLabel}

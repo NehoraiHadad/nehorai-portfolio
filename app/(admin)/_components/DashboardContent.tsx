@@ -15,10 +15,16 @@ export function DashboardContent({ quotes }: { quotes: QuoteDoc[] }) {
   const insights = computeInsights(quotes);
   const recent = quotes.slice(0, 5);
 
-  const reasonText: Record<AttentionReason, string> = {
+  const reasonTemplate: Record<AttentionReason, string> = {
     followUp: d.reasonFollowUp,
     expired: d.reasonExpired,
+    expiringSoon: d.reasonExpiringSoon,
     staleDraft: d.reasonStaleDraft,
+  };
+  const reasonText = (reason: AttentionReason, days: number) => {
+    if (reason === 'expiringSoon' && days === 0) return d.reasonExpiringToday;
+    if (reason === 'expiringSoon' && days === 1) return d.reasonExpiringTomorrow;
+    return reasonTemplate[reason].replace('{days}', String(days));
   };
 
   const stats = [
@@ -45,13 +51,13 @@ export function DashboardContent({ quotes }: { quotes: QuoteDoc[] }) {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div data-ds="admin-dashboard" className="flex flex-col gap-6">
       <div className="flex flex-wrap gap-2">
-        <Link href="/admin/quotes/new" className="btn btn-primary btn-sm">
+        <Link href="/admin/quotes/new" className="ds-button ds-button--primary">
           <Plus className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           {d.quickNewQuote}
         </Link>
-        <Link href="/admin/clients/new" className="btn btn-secondary btn-sm">
+        <Link href="/admin/clients/new" className="ds-button ds-button--secondary">
           <UserPlus className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           {d.quickNewClient}
         </Link>
@@ -59,8 +65,8 @@ export function DashboardContent({ quotes }: { quotes: QuoteDoc[] }) {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="card p-5">
-            <p className="eyebrow">{s.label}</p>
+          <div key={s.label} className="ds-card p-5">
+            <p className="ds-label">{s.label}</p>
             <p className="mt-2 text-[length:var(--t-24)] font-extrabold leading-none text-fg-0 nums">{s.value}</p>
             {s.hint && <p className="mt-2 text-xs text-fg-2">{s.hint}</p>}
           </div>
@@ -68,7 +74,7 @@ export function DashboardContent({ quotes }: { quotes: QuoteDoc[] }) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="card p-5">
+        <div className="ds-card p-5">
           <h2 className="!mb-4 flex items-center gap-2 !text-[length:var(--t-20)]">
             <AlertCircle className="h-5 w-5 text-warn" strokeWidth={1.5} aria-hidden="true" />
             {d.needsAttention}
@@ -88,7 +94,7 @@ export function DashboardContent({ quotes }: { quotes: QuoteDoc[] }) {
               {insights.attention.slice(0, 6).map(({ quote: q, reason, days, total }) => (
                 <li key={q.id}>
                   <Link
-                    href={reason === 'followUp' ? `/admin/quotes/${q.id}/preview` : `/admin/quotes/${q.id}`}
+                    href={reason === 'followUp' || reason === 'expiringSoon' ? `/admin/quotes/${q.id}/preview` : `/admin/quotes/${q.id}`}
                     className="group flex items-start justify-between gap-3 py-3 text-sm outline-none focus-visible:[box-shadow:var(--shadow-focus-ring)]"
                   >
                     <span className="flex min-w-0 flex-col gap-0.5">
@@ -96,7 +102,7 @@ export function DashboardContent({ quotes }: { quotes: QuoteDoc[] }) {
                         {q.client.name || q.projectTitle || admin.quotes.untitled}
                         <span className="font-mono text-xs text-fg-3"> · {q.number}</span>
                       </span>
-                      <span className="text-xs text-fg-2">{reasonText[reason].replace('{days}', String(days))}</span>
+                      <span className="text-xs text-fg-2">{reasonText(reason, days)}</span>
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
                       <span className="nums text-fg-1">{formatMoney(total, q.language)}</span>
@@ -109,7 +115,7 @@ export function DashboardContent({ quotes }: { quotes: QuoteDoc[] }) {
           )}
         </div>
 
-        <div className="card p-5">
+        <div className="ds-card p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="!mb-0 !text-[length:var(--t-20)]">{d.recentQuotes}</h2>
             {quotes.length > 0 && (

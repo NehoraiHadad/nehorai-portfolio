@@ -1,7 +1,6 @@
 /* ============================================================
-   Base + component recipes for the landing page.
-   Intentionally small — mirrors the portfolio's look (.card, .eyebrow,
-   .btn) without pulling in Tailwind. Everything reads from tokens.css.
+   Landing reset and World-specific styles. The opt-in shared system
+   is imported below; the legacy tokens still support the stage and effects.
    ============================================================ */
 
 /* Self-hosted variable fonts (no next/font here) */
@@ -9,6 +8,7 @@
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource-variable/rubik";
 
+@import "../../design-system/system.css";
 @import "./tokens.css";
 
 *,
