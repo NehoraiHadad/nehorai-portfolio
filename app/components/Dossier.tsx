@@ -526,7 +526,7 @@ export const Dossier = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="ds-button ds-button--secondary font-mono text-[11px] uppercase tracking-widest"
+                        className="ds-button ds-button--primary font-mono text-[11px] uppercase tracking-widest"
                       >
                         <Send className="w-3.5 h-3.5" />
                         {dossier.form.submitLabel}
