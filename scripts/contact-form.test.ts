@@ -17,7 +17,7 @@
 // Safety: mail is never sent anywhere real. The site process gets a dummy Resend key and
 // RESEND_BASE_URL pointing at a mock HTTP server started by this file; the test asserts that the
 // mock received exactly the expected requests. This file reads no .env* file.
-// Everything the test starts (servers, build, browser, mock, temp dir) is stopped by PID in after().
+// Everything the test starts (servers, build, browser, mock, temp dir) is stopped in after(), by process handle and only while still running.
 import assert from 'node:assert/strict';
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -59,28 +59,37 @@ class StuckOnTransmittingError extends Error {}
 
 // ---------------------------------------------------------------- process bookkeeping
 
-const started = new Map<number, string>(); // pid -> what it is
+// Processes are tracked by their ChildProcess handle, never by a bare pid: a pid of a process that
+// has exited can be reused by an unrelated one. A handle leaves `tracked` the moment it exits.
+const tracked = new Map<ChildProcess, string>(); // live handle -> what it is
+const killed: { child: ChildProcess; label: string }[] = []; // handles we force-killed while live
 
-function killTree(pid: number) {
-  try {
-    if (IS_WIN) execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
-    else process.kill(-pid, 'SIGKILL');
-  } catch {
-    // already gone
-  }
+const hasExited = (child: ChildProcess) => child.exitCode !== null || child.signalCode !== null;
+const isLive = (child: ChildProcess) => tracked.has(child) && !hasExited(child);
+
+/** Start tracking a live child. The 'exit' listener is registered before anything can await. */
+function track(child: ChildProcess, label: string) {
+  if (child.pid === undefined || hasExited(child)) return;
+  child.once('exit', () => tracked.delete(child));
+  tracked.set(child, label);
 }
 
-function isAlive(pid: number) {
+/** Kill the process tree of a handle that is verified live right now; a no-op otherwise (idempotent). */
+function killTree(child: ChildProcess) {
+  if (!isLive(child) || child.pid === undefined) return;
+  const label = tracked.get(child) ?? '';
+  tracked.delete(child);
+  killed.push({ child, label });
   try {
-    process.kill(pid, 0);
-    return true;
+    if (IS_WIN) execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+    else process.kill(-child.pid, 'SIGKILL');
   } catch {
-    return false;
+    // exited between the check and the kill
   }
 }
 
 function killAllStarted() {
-  for (const pid of started.keys()) killTree(pid);
+  for (const child of [...tracked.keys()]) killTree(child);
 }
 
 process.once('exit', killAllStarted);
@@ -113,7 +122,7 @@ function spawnNode(args: string[], cwd: string, env: NodeJS.ProcessEnv, label: s
     detached: !IS_WIN, // own process group, so the whole tree can be killed by pid on POSIX
   });
   if (child.pid === undefined) throw new Error(`could not start ${label}`);
-  started.set(child.pid, label);
+  track(child, label);
   const tail: string[] = [];
   const keep = (chunk: Buffer) => {
     tail.push(chunk.toString());
@@ -260,7 +269,7 @@ function buildBaseline(dir: string, mock: Mock): Promise<void> {
   const proc = spawnNode([NEXT_BIN, 'build'], dir, childEnv(mock.url), `next build (${BASELINE})`);
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
-      if (proc.child.pid !== undefined) killTree(proc.child.pid);
+      killTree(proc.child);
       reject(new SetupError(`${BASELINE} build did not finish in ${BASELINE_BUILD_MS} ms:\n${proc.tail()}`));
     }, BASELINE_BUILD_MS);
     proc.child.once('exit', (code) => {
@@ -578,8 +587,11 @@ describe('contact form (real browser, mock mail service)', () => {
       });
 
       browser = await puppeteer.launch({ executablePath: CHROME_PATH, headless: true });
-      const browserPid = browser.process()?.pid;
-      if (browserPid !== undefined) started.set(browserPid, 'chrome');
+      const chrome = browser.process();
+      if (chrome) {
+        track(chrome, 'chrome');
+        browser.once('disconnected', () => tracked.delete(chrome));
+      }
 
       fixed = { key: 'fixed', label: 'fixed', base: await startSite(ROOT, mock, 'fixed') };
     },
@@ -604,13 +616,19 @@ describe('contact form (real browser, mock mail service)', () => {
         }
         if (fs.existsSync(tempRoot)) problems.push(`temp dir still exists: ${tempRoot}`);
       }
-      await sleep(300);
-      for (const [pid, label] of started) {
-        if (isAlive(pid)) problems.push(`process still alive after cleanup: ${label} (pid ${pid})`);
+      // taskkill returns before the 'exit' event is delivered: wait (bounded) for each killed handle.
+      await Promise.all(
+        killed.map(({ child }) =>
+          hasExited(child) ? undefined : Promise.race([new Promise((done) => child.once('exit', done)), sleep(10_000)]),
+        ),
+      );
+      for (const { child, label } of killed) {
+        if (!hasExited(child)) problems.push(`process still running after cleanup: ${label}`);
       }
+      if (tracked.size > 0) problems.push(`still tracked after cleanup: ${[...tracked.values()].join(', ')}`);
       printTable();
       console.log(
-        `cleanup: ${started.size} started process(es) stopped, temp dir removed, ${problems.length} problem(s)`,
+        `cleanup: ${killed.length} live process(es) force-stopped, temp dir removed, ${problems.length} problem(s)`,
       );
       assert.deepEqual(problems, []);
     },
