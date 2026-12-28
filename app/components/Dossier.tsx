@@ -5,7 +5,7 @@ import { m, AnimatePresence } from 'motion/react';
 import { FileText, Send, Lock, Mail, Github, Linkedin, RefreshCw } from 'lucide-react';
 import { useReveal } from '@/lib/useReveal';
 import { sendContact } from '@/app/lib/actions/contact';
-import type { ContactErrorCode } from '@/app/lib/actions/contact';
+import type { ContactErrorCode, ContactResult } from '@/app/lib/actions/contact';
 import { useDictionary, useDirection } from '@/lib/i18n/provider';
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 import { TerminalFrame } from '@/app/components/TerminalFrame';
@@ -164,7 +164,13 @@ export const Dossier = () => {
     await new Promise(r => setTimeout(r, 700));
     setSubmitPhase('transmitting');
 
-    const result = await sendContact({ name, email, message });
+    let result: ContactResult;
+    try {
+      result = await sendContact({ name, email, message });
+    } catch {
+      // The call itself failed (connection dropped): show the generic message.
+      result = { ok: false, code: 'unknown' };
+    }
     setIsSubmitting(false);
 
     if (result.ok) {
