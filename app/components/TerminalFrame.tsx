@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import { m, useReducedMotion } from 'motion/react';
+import { m } from 'motion/react';
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 /**
@@ -49,11 +49,9 @@ export const TerminalFrame = ({
   dir,
   'data-matrix': dataMatrix,
 }: TerminalFrameProps) => {
-  const prefersReduced = usePrefersReducedMotion();
-  // motion's useReducedMotion is used by MotionConfig reducedMotion="user" —
-  // we also check the hook directly so the component works standalone.
-  const motionPrefersReduced = useReducedMotion();
-  const skipAnimation = prefersReduced || motionPrefersReduced;
+  // Not motion's useReducedMotion: that one is already true on the first client
+  // render, while the server rendered the animated markup, so hydration fails.
+  const skipAnimation = usePrefersReducedMotion();
 
   const [inkState, setInkState] = useState<InkState>(inkTrail && !skipAnimation ? 'idle' : 'done');
   const [contentVisible, setContentVisible] = useState(inkTrail && !skipAnimation ? false : true);

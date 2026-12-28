@@ -128,7 +128,9 @@ export function QuotesListContent({ quotes }: { quotes: QuoteDoc[] }) {
         {visible.length === 0 ? (
           <p className="p-8 text-center text-sm text-fg-2">{t.noMatches}</p>
         ) : (
-          <div className="overflow-x-auto scrollbar-slim">
+          // `relative` keeps the absolutely positioned sr-only header inside the
+          // scroller; without it, it widens the whole page on phones.
+          <div className="relative overflow-x-auto scrollbar-slim">
             <table className="admin-table">
               <thead>
                 <tr>
