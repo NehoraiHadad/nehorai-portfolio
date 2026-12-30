@@ -1,0 +1,4 @@
+sha=3ede95d627918ccb1a8d609ec1cc1ae5dee986fe
+rc=0
+Read README.md and answered in three Hebrew lines (see the body of the head commit message). No code or docs changed; no installs, builds or tests run; no PR opened, per the owner's limits.
+Head commit: the tip of cloud/readme-check-1230, i.e. the commit that adds this file (a commit cannot contain its own hash).
