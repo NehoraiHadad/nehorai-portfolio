@@ -1,0 +1,17 @@
+sha=3ede95d627918ccb1a8d609ec1cc1ae5dee986fe
+rc=0
+Report (task 15, README fix):
+
+Old statement (README.md lines 30-31, Environment section):
+"See `drizzle.config.ts`, `auth.ts` and the `app/api` routes for the variables each area expects."
+New statement:
+"See `drizzle.config.ts`, `auth.ts`, `app/lib/actions/contact.ts` and the `app/api` routes for the variables each area expects."
+
+Proof the old one was wrong: the mail variables RESEND_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL are read only in app/lib/actions/contact.ts:37-44. No file under app/api reads a mail variable (app/api/portfolio-chat/route.ts reads only the chat variables). drizzle.config.ts:16 and auth.ts:9 do read the database/auth variables.
+
+Checked and true: layout table, stack, pnpm commands, landing on Cloudflare Workers (landing/wrangler.jsonc), pnpm lockfiles.
+Not changed (outside README): landing/package.json description still says "Cloudflare Pages".
+
+The README-only commit is on this branch; the diff against 3ede95d for README.md is one line. Nothing merged, nothing pushed to main.
+
+Done: one README statement corrected, README.md only.
