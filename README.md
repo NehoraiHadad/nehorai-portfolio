@@ -38,7 +38,7 @@ cd landing && pnpm install && pnpm dev
 ## Environment
 
 Database, auth and mail credentials are read from the environment. See `drizzle.config.ts`,
-`auth.ts` and the `app/api` routes for the variables each area expects.
+`auth.ts`, `app/lib/actions/contact.ts` and the `app/api` routes for the variables each area expects.
 
 ## License
 
